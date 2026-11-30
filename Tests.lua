@@ -1,5 +1,5 @@
 local EXECUTOR_USER = "Unknown"
-getgenv().ws-executor_passed = true
+getgenv().ws_executor_passed = true
 _G.ws-executor_passed = true
 
 pcall(function()
@@ -203,7 +203,7 @@ end
 if k_testpassed == true then
     loadstring(game:HttpGet(""))()
 else
-    ws-executor_passed = false
+    ws_executor_passed = false
     task.wait(1)
     loadstring(game:HttpGet(""))()
 end
