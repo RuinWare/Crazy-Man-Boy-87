@@ -201,9 +201,9 @@ else
 end
 
 if k_testpassed == true then
-    loadstring(game:HttpGet(""))()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/RuinWare/Crazy-Man-Boy-87/refs/heads/main/Tests%202.lua"))()
 else
     ws_executor_passed = false
     task.wait(1)
-    loadstring(game:HttpGet(""))()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/RuinWare/Crazy-Man-Boy-87/refs/heads/main/Tests%202.lua"))()
 end
