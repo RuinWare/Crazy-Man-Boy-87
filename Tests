@@ -205,9 +205,11 @@ task.spawn(function()
     end
 end)
 
-task.wait(10)
 if EXECUTOR_USER == "Unknown" then
+       task.wait(10)
+         if EXECUTOR_USER == "Unknown" then
        game:GetService("Players").LocalPlayer:Kick("Cant Detect Executor.")
+         else end
 elseif EXECUTOR_USER == "Volt" then
      k_testpassed = true
 elseif EXECUTOR_USER == "Kawaii" then
