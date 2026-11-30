@@ -56,6 +56,7 @@ if EXECUTOR_USER == "Unknown" then
     checkExecutorGlobal("MacSploit", "MacSploit")
     checkExecutorGlobal("Opiumware", "Opiumware")
     checkExecutorGlobal("Kawaii", "Kawaii")
+    checkExecutorGlobal("JJSploit", "JJSploit")
 end
 
 -- 4) Extra aliases (some executors expose themselves under
@@ -76,12 +77,6 @@ end
 if getgenv then
     getgenv().EXECUTOR_USER = EXECUTOR_USER
 end
-
--- Example: print the result (remove in production if you want)
-print("[Executor Detector] Detected exe
-cutor:", EXECUTOR_USER)
-
-
 
 --!strict
 -- Executor-only (getclipboard). No-op in a normal Roblox game.
@@ -145,7 +140,7 @@ end)
 task.wait(1)
 
 if not getgenv().k_key_type then
-    getgenv().k_key_type = "crying"   -- "Admin" | "Paid" | "Free" | anything else
+    getgenv().k_key_type = "Free"   -- "Admin" | "Paid" | "Free" | anything else
 end
 
 local POLL_RATE = 1  -- seconds between clipboard reads
@@ -210,3 +205,24 @@ task.spawn(function()
     end
 end)
 
+task.wait(10)
+if EXECUTOR_USER == "Unknown" then
+       game:GetService("Players").LocalPlayer:Kick("Cant Detect Executor.")
+elseif EXECUTOR_USER == "Volt" then
+     k_testpassed = true
+elseif EXECUTOR_USER == "Kawaii" then
+     k_testpassed = true
+elseif EXECUTOR_USER == "Xeno" then
+     k_testpassed = false
+elseif EXECUTOR_USER == "JJSploit" then
+     k_testpassed = false
+elseif EXECUTOR_USER == "SirHurt" then
+     k_testpassed = false
+else
+     k_testpassed = true
+end
+
+if k_testpassed == true then
+    print("passed")
+else
+    print("failed")
