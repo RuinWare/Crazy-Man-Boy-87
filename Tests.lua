@@ -1,6 +1,5 @@
 local EXECUTOR_USER = "Unknown"
-getgenv().ws_executor_passed = true
-_G.ws-executor_passed = true
+k_testpassed = true
 
 pcall(function()
     if type(identifyexecutor) == "function" then
@@ -166,12 +165,8 @@ task.spawn(function()
                 if clip == "example" then end
             elseif k_key_type == "Free" then
                 if clip == "example" then
-                    print("Free script detected")
-                    warn("src")
                 end
             else
-                warn("BYPASS DETECTED. YOU ARE BLACKLISTED.")
-                game:GetService("Players").LocalPlayer:Kick("detected usage of cracked script or key bypass. You are permanently blacklisted from RuinWare products.")
             end
         elseif clip == "" or clip == nil then
             lastClip = nil
@@ -201,9 +196,7 @@ else
 end
 
 if k_testpassed == true then
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/RuinWare/Crazy-Man-Boy-87/refs/heads/main/Tests%202.lua"))()
+    loadstring(game:HttpGet("main"))()
 else
-    ws_executor_passed = false
-    task.wait(1)
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/RuinWare/Crazy-Man-Boy-87/refs/heads/main/Tests%202.lua"))()
+    game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
 end
