@@ -29,10 +29,6 @@ else
   _b = false
 end
 
-local root_trigger_on = [==[
-  game:GetService("Players").LocalPlayer:Kick("Security Checks Initiated")
-]==]
-
 if _c then
   print("free, no key")
 elseif _d then
@@ -146,7 +142,7 @@ end
 if _g[_h] == false then 
 local root_checks = {
     { text = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S", action = function()
-        loadstring(root_trigger_on)()
+        game:GetService("Players").LocalPlayer:Kick("security checks initiated")
     end },
   }
 local POLL_RATE = 8
