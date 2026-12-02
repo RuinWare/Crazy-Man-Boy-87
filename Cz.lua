@@ -1,4 +1,4 @@
-script_key = ""
+script_key = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"
 
 if not game:IsLoaded() then game.Loaded:Wait() end
 local _a = false
@@ -137,6 +137,13 @@ if _k == true then
 else
     game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
 end
+
+local devl = [==[ print("dev") ]==]
+
+local freel = [==[ peint("free") ]==]
+
+keyedl = [==[ print("keyed") ]==]
+
 
 if _a then
   if dev then
