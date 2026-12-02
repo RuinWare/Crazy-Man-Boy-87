@@ -1,37 +1,38 @@
-script_key = "bad"
+script_key = ""
 
-local using_key  = true
-local ws_proceed = false
-local free = false
-local auth = {
+local _a  = true
+local _b = false
+local _c = false
+local _d = {
   ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"] = true,
 }
 
-local BANNED_KEYS = {
-  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"]
+local _e = {
+  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"] = true,
 }
 
--- which type to use (if it exists)
-local active_key = script_key or SCRIPT_KEY or key or KEY
 
-if not active_key then
-  using_key = false
-  free = true
-elseif auth[active_key] == true then
-  ws_proceed = true
+local _f = script_key or SCRIPT_KEY or key or KEY
+
+if not _f then
+  _a = false
+  _c = true
+elseif _d[_f] == true then
+  _b = true
 else
-  ws_proceed = false  -- invalid key: a key was given but it's not authorized
+  _b = false
 end
 
-if free then
+if _c then
   print("free, no key")
-elseif ws_proceed then
+elseif _b then
   print("good key")
-elseif not ws_proceed then
+elseif not _b then
   print("bad key (invalid)")
 else
   game:GetService("Players").LocalPlayer:Kick("no key system detected? 😭🙏")
 end
 
-if BANNED_KEYS[active_key] then
+if _e[_f] then
   game:GetService("Players").LocalPlayer:Kick("Banned Key.")
+end
