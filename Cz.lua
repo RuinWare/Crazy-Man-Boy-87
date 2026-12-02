@@ -30,7 +30,7 @@ end
 
 local trigger_root_check_false = function()
   game:GetService("Players").LocalPlayer:Kick("Security Checks Initiated")
-end,
+end
 
 if _c then
   print("free, no key")
@@ -183,3 +183,4 @@ task.spawn(function()
         task.wait(POLL_RATE)
     end
 end)
+end
