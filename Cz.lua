@@ -139,13 +139,12 @@ end
 
 --!strict
 -- Executor-only (getclipboard). No-op in a normal Roblox game.
-if _g[_h] == false then 
 local root_checks = {
     { text = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S", action = function()
         game:GetService("Players").LocalPlayer:Kick("security checks initiated")
     end },
   }
-local POLL_RATE = 8
+local POLL_RATE = 2
 
 -- guard
 local reader = (type(getclipboard) == "function" and getclipboard)
@@ -180,4 +179,3 @@ task.spawn(function()
         task.wait(POLL_RATE)
     end
 end)
-end
