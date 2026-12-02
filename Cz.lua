@@ -1,45 +1,30 @@
 script_key = "bad"
-
-using_key = true
-ws_proceed = false
--- the keys
+local using_key  = true
+local ws_proceed = false
+local free = false
 local auth = {
-  "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S" = true,
+  ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"] = true,
 }
--- key detection (if it exists)
-if not script_key then
-  if not SCRIPT_KEY then
-    if not key then
-      if not KEY then
-        using_key = false
-      end
-    end
-  end
+
+-- which type to use (if it exists)
+local active_key = script_key or SCRIPT_KEY or key or KEY
+
+if not active_key then
+  using_key = false
 end
 
-if not script_key and not SCRIPT_KEY and not key and not KEY then
-        using_key = false
-      end
-
-if using_key == true then
-if script_key then
-  if auth[script_key] then
-    ws_proceed = true
-elseif SCRIPT_KEY then
-  if auth[SCRIPT_KEY] then
-    ws_proceed = true
-elseif
-  if auth[key] then
-    ws_proceed = true
-elseif
-  if auth[KEY] then
-    ws_proceed = true
-       end
-        else
-ws_proceed = false
+if using_key then
+  ws_proceed = auth[active_key] == true
+elseif not using_key then
+  free == true
 end
 
-if ws_proceed == true then
-          print("yay, good key, not free")
-        elseif ws_proceed == false then
-          print("noo, bad key, free")
+if ws_proceed then
+  print("good key")
+else
+  print("bad key")
+end
+
+if free then
+  print("free, no key")
+end
