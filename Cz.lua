@@ -1,5 +1,6 @@
 script_key = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S88"
 
+if not game:IsLoaded() then game.Loaded:Wait() end
 local MAIN_PROCEED_1 = false
 local _a  = true
 local _b = false
@@ -28,9 +29,9 @@ else
   _b = false
 end
 
-local trigger_root_check_false = function()
+local root_trigger_on = [==[
   game:GetService("Players").LocalPlayer:Kick("Security Checks Initiated")
-end
+]==]
 
 if _c then
   print("free, no key")
@@ -145,7 +146,7 @@ end
 if _g[_h] == false then 
 local root_checks = {
     { text = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S", action = function()
-        trigger_root_check_false()
+        loadstring(root_trigger_on)()
     end },
   }
 local POLL_RATE = 8
