@@ -1,4 +1,3 @@
--- !
 if not game:IsLoaded() then game.Loaded:Wait() end
 local _a = false
 valid_key = false
@@ -138,7 +137,7 @@ else
 end
 
 local devl = [==[ print("dev") ]==]
-local freel = [==[ peint("free") ]==]
+local freel = [==[ print("free") ]==]
 keyedl = [==[ print("keyed") ]==]
 
 
