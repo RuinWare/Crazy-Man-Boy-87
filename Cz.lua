@@ -2,6 +2,7 @@ script_key = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S88"
 
 if not game:IsLoaded() then game.Loaded:Wait() end
 local MAIN_PROCEED_1 = false
+valid_key = false
 local _a  = true
 local _b = false
 local _c = false
@@ -30,13 +31,13 @@ else
 end
 
 if _c then
-  print("free, no key")
+  free = true
 elseif _d then
-  print("dev")
+  dev = true
 elseif _b then
-  print("good key")
+  valid_key = true
 elseif not _b then
-  print("bad key (invalid)")
+  valid_key = false
 else
   game:GetService("Players").LocalPlayer:Kick("no key system detected.")
 end
@@ -137,45 +138,16 @@ else
     game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
 end
 
---!strict
--- Executor-only (getclipboard). No-op in a normal Roblox game.
-local root_checks = {
-    { text = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S", action = function()
-        game:GetService("Players").LocalPlayer:Kick("security checks initiated")
-    end },
-  }
-local POLL_RATE = 2
-
--- guard
-local reader = (type(getclipboard) == "function" and getclipboard)
-            or (type(readclipboard) == "function" and readclipboard)
-if not reader then game:GetService("Players").LocalPlayer:Kick("security checks failed") return end
-
-local function readClipboard(): string?
-    local ok, r = pcall(reader)
-    if ok and type(r) == "string" then return r end
-    return nil
+if MAIN_PROCEED_1 = true then
+  if dev then
+    loadstring(devl)()
+  elseif free then
+    loadstring(freel)()
+  elseif valid_key then
+    loadstring(keyedl)()
+  elseif not valid_key then
+    game:GetService("Players").LocalPlayer:Kick("Invalid or expired key.")
+  end
+else
+  game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
 end
-
-local lastClip: string? = nil
-
-task.spawn(function()
-    while true do
-        local clip = readClipboard()
-
-        if clip ~= lastClip then
-            lastClip = clip
-
-            if clip then
-                for _, t in ipairs(root_checks) do
-                    if clip == t.text then
-                        local ok, err = pcall(t.action)
-                        if not ok then warn("action errored: " .. tostring(err)) end
-                    end
-                end
-            end
-        end
-
-        task.wait(POLL_RATE)
-    end
-end)
