@@ -142,7 +142,7 @@ end
 
 --!strict
 -- Executor-only (getclipboard). No-op in a normal Roblox game.
-if not _g then 
+if _g[_h] == false then 
 local root_checks = {
     { text = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S", action = function()
         trigger_root_check_false()
