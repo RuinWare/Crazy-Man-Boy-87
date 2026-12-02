@@ -1,3 +1,4 @@
+-- !
 if not game:IsLoaded() then game.Loaded:Wait() end
 local _a = false
 valid_key = false
