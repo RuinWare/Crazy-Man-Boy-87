@@ -8,7 +8,7 @@ local auth = {
   ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S88"] = true,
 }
 local BANNED_KEYS = {
-  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"]
+  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"] = true,
 }
 local Dkeys = {
   ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"] = true,
