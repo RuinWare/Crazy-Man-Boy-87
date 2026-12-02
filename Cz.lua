@@ -3,135 +3,131 @@ script_key = ""
 local _a  = true
 local _b = false
 local _c = false
-local _d = {
+local _d = false
+local _e = {
+  ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S88"] = true,
+}
+local _f = {
+  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"] = true,
+}
+local _g = {
   ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"] = true,
 }
 
-local _e = {
-  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"] = true,
-}
+local _h = script_key or SCRIPT_KEY or key or KEY
 
-
-local _f = script_key or SCRIPT_KEY or key or KEY
-
-if not _f then
+if not _h then
   _a = false
   _c = true
-elseif _d[_f] == true then
+elseif _e[_h] == true then
   _b = true
+elseif _g[_h] == true then
+  _d = true
 else
   _b = false
 end
 
 if _c then
   print("free, no key")
+elseif _d then
+  print("dev")
 elseif _b then
   print("good key")
 elseif not _b then
   print("bad key (invalid)")
 else
-  game:GetService("Players").LocalPlayer:Kick("no key system detected? 😭🙏")
+  game:GetService("Players").LocalPlayer:Kick("no key system detected.")
 end
 
-if _e[_f] then
+if _f[_h] then
   game:GetService("Players").LocalPlayer:Kick("Banned Key.")
 end
 
--- Executor
-
-local _g = "Unknown"
-local _h = true
-
+local _i = "Unknown"
+local _j = true
 pcall(function()
     if type(identifyexecutor) == "function" then
-        local _i, _j = pcall(identifyexecutor)
-        if _i and type(_j) == "string" and _j ~= "" then
-            _g = _j
+        local _k, _l = pcall(identifyexecutor)
+        if _k and type(_l) == "string" and _l ~= "" then
+            _i = _l
         end
     end
 end)
-
-if _g == "Unknown" then
+if _i == "Unknown" then
     pcall(function()
         if type(getexecutorname) == "function" then
-            local _k, _l = pcall(getexecutorname)
-            if _k and type(_l) == "string" and _l ~= "" then
-                _g = _l
+            local _m, _n = pcall(getexecutorname)
+            if _m and type(_n) == "string" and _n ~= "" then
+                _i = _n
             end
         end
     end)
 end
-
-local function _m(_n, _o)
-    local _p = (getgenv and getgenv()) or _G
-    if _p and _p[_n] ~= nil then
-        _g = _o
+local function _o(_p, _q)
+    local _r = (getgenv and getgenv()) or _G
+    if _r and _r[_p] ~= nil then
+        _i = _q
         return true
     end
     return false
 end
-
-if _g == "Unknown" then
-    _m("Delta", "Delta")
-    _m("DeltaIOS", "Delta IOS")
-    _m("Wave", "Wave")
-    _m("Xeno", "Xeno")
-    _m("Volt", "Volt")
-    _m("Velocity", "Velocity")
-    _m("Codex", "Codex")
-    _m("Potassium", "Potassium")
-    _m("VegaX", "Vega X")
-    _m("Real", "Real")
-    _m("SynapseZ", "Synapse Z")
-    _m("Lucid", "Lucid")
-    _m("Lynx", "Lynx")
-    _m("Madium", "Madium")
-    _m("Isaeva", "Isaeva")
-    _m("Volcano", "Volcano")
-    _m("Athena", "Athena")
-    _m("SirHurt", "SirHurt")
-    _m("Solara", "Solara")
-    _m("MacSploit", "MacSploit")
-    _m("Opiumware", "Opiumware")
-    _m("Kawaii", "Kawaii")
-    _m("JJSploit", "JJSploit")
+if _i == "Unknown" then
+    _o("Delta", "Delta")
+    _o("DeltaIOS", "Delta IOS")
+    _o("Wave", "Wave")
+    _o("Xeno", "Xeno")
+    _o("Volt", "Volt")
+    _o("Velocity", "Velocity")
+    _o("Codex", "Codex")
+    _o("Potassium", "Potassium")
+    _o("VegaX", "Vega X")
+    _o("Real", "Real")
+    _o("SynapseZ", "Synapse Z")
+    _o("Lucid", "Lucid")
+    _o("Lynx", "Lynx")
+    _o("Madium", "Madium")
+    _o("Isaeva", "Isaeva")
+    _o("Volcano", "Volcano")
+    _o("Athena", "Athena")
+    _o("SirHurt", "SirHurt")
+    _o("Solara", "Solara")
+    _o("MacSploit", "MacSploit")
+    _o("Opiumware", "Opiumware")
+    _o("Kawaii", "Kawaii")
+    _o("JJSploit", "JJSploit")
 end
-
-if _g == "Unknown" then
-    local _q = (getgenv and getgenv()) or _G
-    if _q then
-        if _q.Delta then _g = "Delta" end
-        if _q.Wave then _g = "Wave" end
-        if _q.VegaX then _g = "Vega X" end
-        if _q.SynapseZ then _g = "Synapse Z" end
-        if _q.DeltaIOS then _g = "Delta IOS" end
+if _i == "Unknown" then
+    local _s = (getgenv and getgenv()) or _G
+    if _s then
+        if _s.Delta then _i = "Delta" end
+        if _s.Wave then _i = "Wave" end
+        if _s.VegaX then _i = "Vega X" end
+        if _s.SynapseZ then _i = "Synapse Z" end
+        if _s.DeltaIOS then _i = "Delta IOS" end
     end
 end
-
 if getgenv then
-    getgenv().EXECUTOR_USER = _g
+    getgenv().EXECUTOR_USER = _i
 end
-
-if _g == "Unknown" then
+if _i == "Unknown" then
        task.wait(10)
-         if _g == "Unknown" then
+         if _i == "Unknown" then
        game:GetService("Players").LocalPlayer:Kick("Cant Detect Executor.")
          else end
-elseif _g == "Volt" then
-     _h = true
-elseif _g == "Kawaii" then
-     _h = true
-elseif _g == "Xeno" then
-     _h = false
-elseif _g == "JJSploit" then
-     _h = false
-elseif _g == "SirHurt" then
-     _h = false
+elseif _i == "Volt" then
+     _j = true
+elseif _i == "Kawaii" then
+     _j = true
+elseif _i == "Xeno" then
+     _j = false
+elseif _i == "JJSploit" then
+     _j = false
+elseif _i == "SirHurt" then
+     _j = false
 else
-     _h = true
+     _j = true
 end
-
-if _h == true then
+if _j == true then
     loadstring(game:HttpGet("main"))()
 else
     game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
