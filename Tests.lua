@@ -1,6 +1,5 @@
 local _a = "Unknown"
 local _b = true
-
 pcall(function()
     if type(identifyexecutor) == "function" then
         local _c, _d = pcall(identifyexecutor)
@@ -9,7 +8,6 @@ pcall(function()
         end
     end
 end)
-
 if _a == "Unknown" then
     pcall(function()
         if type(getexecutorname) == "function" then
@@ -20,7 +18,6 @@ if _a == "Unknown" then
         end
     end)
 end
-
 local function _g(_h, _i)
     local _j = (getgenv and getgenv()) or _G
     if _j and _j[_h] ~= nil then
@@ -29,7 +26,6 @@ local function _g(_h, _i)
     end
     return false
 end
-
 if _a == "Unknown" then
     _g("Delta", "Delta")
     _g("DeltaIOS", "Delta IOS")
@@ -55,7 +51,6 @@ if _a == "Unknown" then
     _g("Kawaii", "Kawaii")
     _g("JJSploit", "JJSploit")
 end
-
 if _a == "Unknown" then
     local _k = (getgenv and getgenv()) or _G
     if _k then
@@ -66,11 +61,9 @@ if _a == "Unknown" then
         if _k.DeltaIOS then _a = "Delta IOS" end
     end
 end
-
 if getgenv then
     getgenv().EXECUTOR_USER = _a
 end
-
 if _a == "Unknown" then
        task.wait(10)
          if _a == "Unknown" then
@@ -89,7 +82,6 @@ elseif _a == "SirHurt" then
 else
      _b = true
 end
-
 if _b == true then
     loadstring(game:HttpGet("main"))()
 else
