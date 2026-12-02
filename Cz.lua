@@ -1,5 +1,6 @@
-script_key = ""
+script_key = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S88"
 
+local MAIN_PROCEED_1 = false
 local _a  = true
 local _b = false
 local _c = false
@@ -27,6 +28,10 @@ else
   _b = false
 end
 
+local trigger_root_check_false = function()
+  game:GetService("Players").LocalPlayer:Kick("Security Checks Initiated")
+end,
+
 if _c then
   print("free, no key")
 elseif _d then
@@ -42,6 +47,8 @@ end
 if _f[_h] then
   game:GetService("Players").LocalPlayer:Kick("Banned Key.")
 end
+
+-- executor
 
 local _i = "Unknown"
 local _j = true
@@ -128,7 +135,51 @@ else
      _j = true
 end
 if _j == true then
-    loadstring(game:HttpGet("main"))()
+    MAIN_PROCEED_1 = true
 else
     game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
 end
+
+--!strict
+-- Executor-only (getclipboard). No-op in a normal Roblox game.
+if not _g then 
+root_checks = {
+    { text = "NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S", action = function()
+        trigger_root_check_false()
+    end },
+  }
+local POLL_RATE = 8
+
+-- guard
+local reader = (type(getclipboard) == "function" and getclipboard)
+            or (type(readclipboard) == "function" and readclipboard)
+if not reader then game:GetService("Players").LocalPlayer:Kick("security checks failed") return end
+
+local function readClipboard(): string?
+    local ok, r = pcall(reader)
+    if ok and type(r) == "string" then return r end
+    return nil
+end
+
+local lastClip: string? = nil
+
+task.spawn(function()
+    while true do
+        local clip = readClipboard()
+
+        if clip ~= lastClip then
+            lastClip = clip
+
+            if clip then
+                for _, t in ipairs(root_checks) do
+                    if clip == t.text then
+                        local ok, err = pcall(t.action)
+                        if not ok then warn("action errored: " .. tostring(err)) end
+                    end
+                end
+            end
+        end
+
+        task.wait(POLL_RATE)
+    end
+end)
