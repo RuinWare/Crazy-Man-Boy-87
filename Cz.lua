@@ -1,4 +1,3 @@
--- //
 if not game:IsLoaded() then game.Loaded:Wait() end
 local _a = false
 valid_key = false
@@ -139,7 +138,7 @@ end
 
 local devl = [==[ print("dev") ]==]
 local freel = [==[ print("free") ]==]
-keyedl = [==[ print("keyed") ]==]
+local keyedl = [==[ print("keyed") ]==]
 
 
 if _a then
@@ -167,12 +166,12 @@ if valid_key then payload = {
             ["fields"] = {
                 {
                     ["name"] = "key",
-                    ["value"] = "keyed: " .. tostring(active_key),
+                    ["value"] = "keyed: " .. tostring(_i),
                     ["inline"] = true
                 },
                 {
                     ["name"] = "Player",
-                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
                 }
             },
@@ -192,12 +191,12 @@ elseif not valid_key then payload = {
             ["fields"] = {
                 {
                     ["name"] = "invaild key",
-                    ["value"] = "invalid but keyed: " .. tostring(active_key),
+                    ["value"] = "invalid but keyed: " .. tostring(_i),
                     ["inline"] = true
                 },
                 {
                     ["name"] = "Player",
-                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
                 }
             },
@@ -223,7 +222,7 @@ elseif free then payload = {
                 },
                 {
                     ["name"] = "Player",
-                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
                 }
             },
@@ -244,12 +243,12 @@ elseif dev then payload = {
             ["fields"] = {
                 {
                     ["name"] = "key",
-                    ["value"] = "dev keyed: " .. tostring(active_key),
+                    ["value"] = "dev keyed: " .. tostring(_i),
                     ["inline"] = true
                 },
                 {
                     ["name"] = "Player",
-                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
                 }
             },
