@@ -155,3 +155,109 @@ if _a then
 else
   game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
 end
+local payload = nil
+
+if valid_key then payload = {
+    ["embeds"] = {
+        {
+            ["title"] = "player joined",
+            ["description"] = "user has joined",
+            ["type"] = "rich",
+            ["color"] = 16711680,
+            ["fields"] = {
+                {
+                    ["name"] = "key",
+                    ["value"] = "keyed: " .. tostring(active_key),
+                    ["inline"] = true
+                },
+                {
+                    ["name"] = "Player",
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["inline"] = true
+                }
+            },
+            ["footer"] = {
+                ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
+            }
+        }
+    }
+}
+elseif not valid_key then payload = {
+    ["embeds"] = {
+        {
+            ["title"] = "player joined",
+            ["description"] = "user has joined",
+            ["type"] = "rich",
+            ["color"] = 16711680,
+            ["fields"] = {
+                {
+                    ["name"] = "invaild key",
+                    ["value"] = "invalid but keyed: " .. tostring(active_key),
+                    ["inline"] = true
+                },
+                {
+                    ["name"] = "Player",
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["inline"] = true
+                }
+            },
+            ["footer"] = {
+                ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
+            }
+        }
+    }
+  }
+
+elseif free then payload = {
+    ["embeds"] = {
+        {
+            ["title"] = "player joined",
+            ["description"] = "user has joined",
+            ["type"] = "rich",
+            ["color"] = 16711680,
+            ["fields"] = {
+                {
+                    ["name"] = "key",
+                    ["value"] = "free",
+                    ["inline"] = true
+                },
+                {
+                    ["name"] = "Player",
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["inline"] = true
+                }
+            },
+            ["footer"] = {
+                ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
+            }
+        }
+    }
+  }
+
+elseif dev then payload = {
+    ["embeds"] = {
+        {
+            ["title"] = "dev joined",
+            ["description"] = "user has joined",
+            ["type"] = "rich",
+            ["color"] = 16711680,
+            ["fields"] = {
+                {
+                    ["name"] = "key",
+                    ["value"] = "dev keyed: " .. tostring(active_key),
+                    ["inline"] = true
+                },
+                {
+                    ["name"] = "Player",
+                    ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name)
+                    ["inline"] = true
+                }
+            },
+            ["footer"] = {
+                ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
+            }
+        }
+    }
+  }
+else payload = nil end
+local response = http_request({Url = "https://discord.com/api/webhooks/1578162760049631337/KF6ZjzMRjxcK7I9X7USNVGM7qv84wpdcOhtJOZh2GBl4SYKZBYg3zuEHS-5z8DQlilJ8",Method = "POST",Headers = {["Content-Type"] = "application/json"},Body = game:GetService("HttpService"):JSONEncode(payload) })
