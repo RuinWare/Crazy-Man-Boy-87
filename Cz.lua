@@ -1,4 +1,5 @@
--- l
+local success, info = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId) end)
+
 if not game:IsLoaded() then game.Loaded:Wait() end
 local _a = false
 valid_key = false
@@ -174,7 +175,12 @@ if valid_key then payload = {
                     ["name"] = "Player",
                     ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
-                }
+                },
+          {
+                    ["name"] = "Game",
+                    ["value"] = "Game: " .. tostring(info.Name),
+                    ["inline"] = true
+          }
             },
             ["footer"] = {
                 ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
@@ -199,7 +205,12 @@ elseif not valid_key then payload = {
                     ["name"] = "Player",
                     ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
-                }
+                },
+          {
+                    ["name"] = "Game",
+                    ["value"] = "Game: " .. tostring(info.Name),
+                    ["inline"] = true
+          }
             },
             ["footer"] = {
                 ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
@@ -217,15 +228,15 @@ elseif free then payload = {
             ["color"] = 16711680,
             ["fields"] = {
                 {
-                    ["name"] = "key",
-                    ["value"] = "free",
-                    ["inline"] = true
-                },
-                {
                     ["name"] = "Player",
                     ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
                     ["inline"] = true
-                }
+                },
+          {
+                    ["name"] = "Game",
+                    ["value"] = "Game: " .. tostring(info.Name),
+                    ["inline"] = true
+          }
             },
             ["footer"] = {
                 ["text"] = os.date("!%Y-%m-%d %H:%M:%S UTC"),
@@ -238,18 +249,23 @@ elseif dev then payload = {
     ["embeds"] = {
         {
             ["title"] = "dev joined",
-            ["description"] = "user has joined",
+            ["description"] = "developer has joined",
             ["type"] = "rich",
             ["color"] = 16711680,
             ["fields"] = {
                 {
                     ["name"] = "key",
-                    ["value"] = "dev keyed: " .. tostring(_i),
+                    ["value"] = "dev key used: " .. tostring(_i),
                     ["inline"] = true
                 },
                 {
                     ["name"] = "Player",
                     ["value"] = "Username: " .. tostring(game.Players.LocalPlayer.Name),
+                    ["inline"] = true
+                },
+                {
+                    ["name"] = "Game",
+                    ["value"] = "Game: " .. tostring(info.Name),
                     ["inline"] = true
                 }
             },
