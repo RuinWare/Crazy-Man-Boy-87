@@ -1,4 +1,4 @@
--- _
+-- __________________
 local success, info = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId) end)
 if not game:IsLoaded() then game.Loaded:Wait() end
 
