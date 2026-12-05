@@ -8,7 +8,7 @@ local SPECIAL_KEYS = {
   ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"] = true,
 }
 
-local KEYS = game:HttpGet("")
+local KEYS = nil
 local payload = nil
 local ScriptKey = script_key or SCRIPT_KEY
 local UsingKey = false
