@@ -1,164 +1,39 @@
 local success, info = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId) end)
-
 if not game:IsLoaded() then game.Loaded:Wait() end
-local _a = false
-valid_key = false
-local _b  = true
-local _c = false
-local _d = false
-local _e = false
-local _f = {
-  ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S88"] = true,
+
+local BANNED_KEYS = {
+  ["admin"] = true,
 }
-local _g = {
-  ["ps1INsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9Sh9"] = true,
-}
-local _h = {
+local SPECIAL_KEYS = {
   ["NsjrnvGpwr8hMZBcGNCcJxZHf5wjVq9S"] = true,
 }
 
-local _i = script_key or SCRIPT_KEY or key or KEY
-
-if not _i then
-  _b = false
-  _d = true
-elseif _f[_i] == true then
-  _c = true
-elseif _h[_i] == true then
-  _e = true
-else
-  _c = false
-end
-
-if _d then
-  free = true
-elseif _e then
-  dev = true
-elseif _c then
-  valid_key = true
-elseif not _c then
-  valid_key = false
-else
-  game:GetService("Players").LocalPlayer:Kick("no key system detected.")
-end
-
-if _g[_i] then
-  game:GetService("Players").LocalPlayer:Kick("Banned Key.")
-end
-
-
-
-local _j = "Unknown"
-local _k = true
-pcall(function()
-    if type(identifyexecutor) == "function" then
-        local _l, _m = pcall(identifyexecutor)
-        if _l and type(_m) == "string" and _m ~= "" then
-            _j = _m
-        end
-    end
-end)
-if _j == "Unknown" then
-    pcall(function()
-        if type(getexecutorname) == "function" then
-            local _n, _o = pcall(getexecutorname)
-            if _n and type(_o) == "string" and _o ~= "" then
-                _j = _o
-            end
-        end
-    end)
-end
-local function _p(_q, _r)
-    local _s = (getgenv and getgenv()) or _G
-    if _s and _s[_q] ~= nil then
-        _j = _r
-        return true
-    end
-    return false
-end
-if _j == "Unknown" then
-    _p("Delta", "Delta")
-    _p("DeltaIOS", "Delta IOS")
-    _p("Wave", "Wave")
-    _p("Xeno", "Xeno")
-    _p("Volt", "Volt")
-    _p("Velocity", "Velocity")
-    _p("Codex", "Codex")
-    _p("Potassium", "Potassium")
-    _p("VegaX", "Vega X")
-    _p("Real", "Real")
-    _p("SynapseZ", "Synapse Z")
-    _p("Lucid", "Lucid")
-    _p("Lynx", "Lynx")
-    _p("Madium", "Madium")
-    _p("Isaeva", "Isaeva")
-    _p("Volcano", "Volcano")
-    _p("Athena", "Athena")
-    _p("SirHurt", "SirHurt")
-    _p("Solara", "Solara")
-    _p("MacSploit", "MacSploit")
-    _p("Opiumware", "Opiumware")
-    _p("Kawaii", "Kawaii")
-    _p("JJSploit", "JJSploit")
-end
-if _j == "Unknown" then
-    local _t = (getgenv and getgenv()) or _G
-    if _t then
-        if _t.Delta then _j = "Delta" end
-        if _t.Wave then _j = "Wave" end
-        if _t.VegaX then _j = "Vega X" end
-        if _t.SynapseZ then _j = "Synapse Z" end
-        if _t.DeltaIOS then _j = "Delta IOS" end
-    end
-end
-if getgenv then
-    getgenv().EXECUTOR_USER = _j
-end
-if _j == "Unknown" then
-       task.wait(10)
-         if _j == "Unknown" then
-       game:GetService("Players").LocalPlayer:Kick("Cant Detect Executor.")
-         else end
-elseif _j == "Volt" then
-     _k = true
-elseif _j == "Kawaii" then
-     _k = true
-elseif _j == "Xeno" then
-     _k = false
-elseif _j == "JJSploit" then
-     _k = false
-elseif _j == "SirHurt" then
-     _k = false
-else
-     _k = true
-end
-if _k == true then
-    _a = true
-else
-    game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
-end
-
-local devl = [==[ print("dev") ]==]
-local freel = [==[ print("free") ]==]
-local keyedl = [==[ print("keyed") ]==]
-
-
-if _a then
-  if dev then
-    loadstring(devl)()
-  elseif free then
-    loadstring(freel)()
-  elseif valid_key then
-    loadstring(keyedl)()
-  elseif not valid_key then
-    game:GetService("Players").LocalPlayer:Kick("Invalid or expired key.")
-  end
-else
-  game:GetService("Players").LocalPlayer:Kick("Executor not supported. If you belive it is, contact support.")
-end
+local KEYS = game:HttpGet("")
 local payload = nil
+local ScriptKey = script_key or SCRIPT_KEY
+local UsingKey = false
+local PREMIUM_BUILD = false
+local TESTING_BUILD = false
+local INVALID_KEY = false
+if ScriptKey then UsingKey = true else UsingKey = false end
 
-if valid_key then payload = {
+if UsingKey then
+  if KEYS[ScriptKey] == true then
+  PREMIUM_BUILD = true
+  elseif SPECIAL_KEYS[ScriptKey] == true then
+    TESTING_BUILD = true
+  else end
+elseif not UsingKey and not TESTING_BUILD then
+ PREMIUM_BUILD = false
+elseif UsingKey and not KEYS[ScriptKey] == true or SPECIAL_KEYS[ScriptKey] == true then
+  INVALID_KEY = true
+end
+
+if BANNED_KEY[ScriptKey] then
+  
+end
+
+if PREMIUM_BUILD then payload = {
     ["embeds"] = {
         {
             ["title"] = "player joined",
@@ -168,7 +43,7 @@ if valid_key then payload = {
             ["fields"] = {
                 {
                     ["name"] = "key",
-                    ["value"] = "keyed: " .. tostring(_i),
+                    ["value"] = "keyed: " .. tostring(ScriptKey),
                     ["inline"] = true
                 },
                 {
@@ -188,7 +63,7 @@ if valid_key then payload = {
         }
     }
 }
-elseif not valid_key then payload = {
+elseif INVALID_KEY then payload = {
     ["embeds"] = {
         {
             ["title"] = "player joined",
@@ -198,7 +73,7 @@ elseif not valid_key then payload = {
             ["fields"] = {
                 {
                     ["name"] = "invaild key",
-                    ["value"] = "invalid but keyed: " .. tostring(_i),
+                    ["value"] = "invalid key used: " .. tostring(ScriptKey),
                     ["inline"] = true
                 },
                 {
@@ -219,11 +94,11 @@ elseif not valid_key then payload = {
     }
   }
 
-elseif free then payload = {
+elseif not PREMIUM_BUILD then payload = {
     ["embeds"] = {
         {
             ["title"] = "player joined",
-            ["description"] = "user has joined",
+            ["description"] = "user has joined (KEYLESS/FREE BUILD)",
             ["type"] = "rich",
             ["color"] = 16711680,
             ["fields"] = {
@@ -245,7 +120,7 @@ elseif free then payload = {
     }
   }
 
-elseif dev then payload = {
+elseif TESTING_BUILD then payload = {
     ["embeds"] = {
         {
             ["title"] = "dev joined",
@@ -255,7 +130,7 @@ elseif dev then payload = {
             ["fields"] = {
                 {
                     ["name"] = "key",
-                    ["value"] = "dev key used: " .. tostring(_i),
+                    ["value"] = "dev key used: " .. tostring(ScriptKey),
                     ["inline"] = true
                 },
                 {
@@ -277,3 +152,11 @@ elseif dev then payload = {
   }
 else payload = nil end
 local response = http_request({Url = "https://discord.com/api/webhooks/1578180358006902784/MJBG-kVF1pu86aFl3J9NSH96GQQ_MXUmMwYN9TO912OBzn6YOEyp1hl0QfaYr_g785sb",Method = "POST",Headers = {["Content-Type"] = "application/json"},Body = game:GetService("HttpService"):JSONEncode(payload) })
+
+
+
+
+
+
+
+if INVALID_KEY then game:GetService("Players").LocalPlayer:Kick("Invalid or expired key.") else end
