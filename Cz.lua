@@ -24,11 +24,11 @@ if UsingKey then
   PREMIUM_BUILD = true
   elseif SPECIAL_KEYS[ScriptKey] == true then
     TESTING_BUILD = true
-  else end
-elseif not UsingKey and not TESTING_BUILD then
- PREMIUM_BUILD = false
-elseif UsingKey and not KEYS[ScriptKey] == true or SPECIAL_KEYS[ScriptKey] == true then
+  elseif not KEYS[ScriptKey] == true or not SPECIAL_KEYS[ScriptKey] == true then
   INVALID_KEY = true
+  else end
+elseif not UsingKey and not TESTING_BUILD and not INVALID_KEY then
+ PREMIUM_BUILD = false
 end
 
 if UsingKey and BANNED_KEYS[ScriptKey] then
