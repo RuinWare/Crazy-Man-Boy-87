@@ -1,3 +1,4 @@
+-- _
 local success, info = pcall(function() return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId) end)
 if not game:IsLoaded() then game.Loaded:Wait() end
 
@@ -29,7 +30,7 @@ elseif UsingKey and not KEYS[ScriptKey] == true or SPECIAL_KEYS[ScriptKey] == tr
   INVALID_KEY = true
 end
 
-if BANNED_KEY[ScriptKey] then
+if UsingKey and BANNED_KEY[ScriptKey] then
   
 local POLL_RATE = 100
 local reader = (type(getclipboard) == "function" and getclipboard) or (type(readclipboard) == "function" and readclipboard)
