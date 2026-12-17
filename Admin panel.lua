@@ -7,7 +7,7 @@ getgenv().KickMessage = "clapped"
 getgenv().KickPlayer = false
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/RuinWare/RuinUI/refs/heads/main/Library.lua"))()
 
-local window = Lib:CreateWindow({
+local window = Library:CreateWindow({
     name = "ruinware admin panel bullshit",
     subtitle = "panel | v1.0",
 })
